@@ -53,8 +53,9 @@ def answer_question(user_question):
     chain_type="stuff",
     retriever=retriever,
     )
-    )
+    
 
     response = qa_chain.invoke({"query": user_question})
     return response["result"]
+
 

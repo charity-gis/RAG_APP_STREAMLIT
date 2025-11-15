@@ -7,7 +7,7 @@ from langchain_chroma import Chroma
 from langchain_groq import ChatGroq
 from langchain.chains import RetrievalQA
 
-from langchain_classic.chains import retrieval_qa
+
 
 # Load .env variables
 load_dotenv()
@@ -57,5 +57,6 @@ def answer_question(user_question):
 
     response = qa_chain.invoke({"query": user_question})
     return response["result"]
+
 
 

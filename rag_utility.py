@@ -5,6 +5,8 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_chroma import Chroma
 from langchain_groq import ChatGroq
+from langchain.chains import RetrievalQA
+
 from langchain_classic.chains import retrieval_qa
 
 # Load .env variables
@@ -46,11 +48,13 @@ def answer_question(user_question):
     )
     retriever = vectordb.as_retriever()
 
-    qa_chain = retrieval_qa.from_chain_type(
-        llm=llm,
-        chain_type="stuff",
-        retriever=retriever
+    qa_chain = RetrievalQA.from_chain_type(
+    llm=llm,
+    chain_type="stuff",
+    retriever=retriever,
+    )
     )
 
     response = qa_chain.invoke({"query": user_question})
     return response["result"]
+
